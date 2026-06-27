@@ -1,0 +1,14 @@
+{
+  "appId": "org.securedesk.app",
+  "appName": "SecureDesk",
+  "webDir": "securedesk/web",
+  "server": {
+    "cleartext": false
+  },
+  "ios": {
+    "contentInset": "automatic"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

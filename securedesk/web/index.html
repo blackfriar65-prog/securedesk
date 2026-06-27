@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#143f3a">
+    <title>SecureDesk</title>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Secure remote support</p>
+          <h1>SecureDesk</h1>
+          <p class="lede">Encrypted, consent-first screen sharing for desktop, laptop, and mobile browsers.</p>
+        </div>
+        <div class="status-strip" aria-live="polite">
+          <span id="connectionDot" class="dot"></span>
+          <span id="connectionState">Offline</span>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <form id="sessionForm" class="panel">
+          <div class="mode-tabs" role="tablist" aria-label="Session role">
+            <button id="hostMode" type="button" class="active" data-role="host">Host</button>
+            <button id="supportMode" type="button" data-role="support">Support</button>
+          </div>
+
+          <label>
+            Room code
+            <div class="field-row">
+              <input id="roomInput" autocomplete="off" spellcheck="false" placeholder="Create or enter code">
+              <button id="createRoomButton" type="button">Create</button>
+            </div>
+          </label>
+
+          <label>
+            Passphrase
+            <input id="passphraseInput" type="password" autocomplete="new-password" placeholder="Use a strong phrase">
+          </label>
+
+          <label>
+            Relay URL
+            <input id="relayInput" type="url" inputmode="url" autocomplete="url" placeholder="https://relay.example.com">
+          </label>
+
+          <button id="connectButton" class="primary" type="submit">Connect securely</button>
+
+          <div class="security-card">
+            <span>Verify code</span>
+            <strong id="verifyCode">----</strong>
+          </div>
+        </form>
+
+        <section class="panel session-panel">
+          <div class="toolbar">
+            <button id="shareButton" type="button" disabled>Share screen</button>
+            <button id="stopButton" type="button" disabled>Stop</button>
+            <label class="switch">
+              <input id="allowControlInput" type="checkbox" disabled>
+              <span>Allow control intent</span>
+            </label>
+          </div>
+
+          <div class="screen-stage" id="screenStage">
+            <video id="remoteVideo" autoplay playsinline></video>
+            <div id="emptyState" class="empty-state">
+              <strong>No active screen yet</strong>
+              <span>Connect as host to share, or as support to view.</span>
+            </div>
+          </div>
+
+          <div class="activity">
+            <h2>Session activity</h2>
+            <ol id="activityLog"></ol>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

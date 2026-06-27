@@ -1,0 +1,22 @@
+{
+  "name": "securedesk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Consent-first encrypted remote support app",
+  "license": "MIT",
+  "scripts": {
+    "serve": "python3 -m securedesk.server --host 127.0.0.1 --port 8765",
+    "test": "python3 -m unittest discover -s tests",
+    "mobile:add:android": "npx cap add android",
+    "mobile:add:ios": "npx cap add ios",
+    "mobile:sync": "npx cap sync",
+    "mobile:open:android": "npx cap open android",
+    "mobile:open:ios": "npx cap open ios"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0"
+  }
+}

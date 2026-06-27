@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "securedesk"
+version = "0.1.0"
+description = "Consent-first encrypted remote support MVP"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "SecureDesk Contributors" }]
+keywords = ["remote-support", "webrtc", "encrypted", "pwa", "python"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Web Environment",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Communications",
+  "Topic :: Security",
+]
+
+[project.scripts]
+securedesk = "securedesk.server.app:main"
+
+[tool.setuptools.package-data]
+securedesk = ["web/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
